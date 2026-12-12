@@ -1,0 +1,14 @@
+<ActionBar title="Novedades">
+  <NavigationButton icon="res://menu" (tap)="onDrawerButtonTap()"></NavigationButton>
+</ActionBar>
+
+<StackLayout class="page p-20">
+  <Image src="res://icono_novedad" width="80" height="80" stretch="aspectFit" horizontalAlignment="center" class="m-b-10"></Image>
+  <Label [text]="mensajePlataforma" class="titulo-plataforma"></Label>
+
+  <StackLayout *ngFor="let item of listaItems" class="item-lista">
+    <Label [text]="item"></Label>
+  </StackLayout>
+
+  <Button text="Ir a Detalle" [nsRouterLink]="['/novedades/detalle']" class="btn btn-primary"></Button>
+</StackLayout>
