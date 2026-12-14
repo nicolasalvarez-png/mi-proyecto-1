@@ -6,11 +6,12 @@ import { DetalleNovedadComponent } from './detalle-novedad.component';
 
 const routes: Routes = [
   { path: '', component: NovedadesComponent },
-  { path: 'detalle', component: DetalleNovedadComponent }
+  { path: 'detalle/:id', component: DetalleNovedadComponent },
+  { path: 'detalle', component: DetalleNovedadComponent },
 ];
 
 @NgModule({
   imports: [NativeScriptRouterModule.forChild(routes)],
-  exports: [NativeScriptRouterModule]
+  exports: [NativeScriptRouterModule],
 })
 export class NovedadesRoutingModule {}

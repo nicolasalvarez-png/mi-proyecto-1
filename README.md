@@ -21,6 +21,23 @@ Aplicación móvil desarrollada con **NativeScript** y **Angular** a partir de l
 
 ---
 
+## Cumplimiento de requisitos — Módulo 2
+
+| # | Requisito del proyecto | Implementación en `mi-proyecto-curso` | Archivos exactos |
+| :--- | :--- | :--- | :--- |
+| **1** | **Búsqueda con ListView y FlexboxLayout** | Listado filtrado con plantilla anidada estructurada mediante `FlexboxLayout`. | `src/app/novedades/novedades.component.html` |
+| **2** | **Navegación a vista de detalle** | Al tocar un elemento del listado, navega pasando su `id` mediante `RouterExtensions.navigate`. | `src/app/novedades/novedades.component.ts`<br>`src/app/novedades/novedades-routing.module.ts`<br>`src/app/novedades/detalle-novedad.component.ts` |
+| **3** | **Pull to Refresh en ListView** | Plugin `@nativescript-community/ui-pulltorefresh` registrado y conectado a `agregarElementoAleatorio()`. | `src/app/novedades/novedades.module.ts`<br>`src/app/novedades/novedades.component.html`<br>`src/app/core/datos.service.ts` |
+| **4** | **Diálogo de tipo `action`** | Botón en cada fila que despliega `Dialogs.action` y modifica el atributo `categoria` del objeto. | `src/app/novedades/novedades.component.ts`<br>`src/app/novedades/novedades.component.html` |
+| **5** | **Notificación Toast** | Mensajes emergentes informativos mediante `@triniwiz/nativescript-toasty`. | `src/app/novedades/novedades.component.ts` |
+| **6** | **Two-way binding `[()]`** | Enlace bidireccional con `[(ngModel)]` en el campo de búsqueda y en la edición de descripción en detalle. | `src/app/novedades/novedades.component.html`<br>`src/app/novedades/detalle-novedad.component.ts` |
+| **7** | **Validador personalizado (Directiva)** | Directiva Angular `appMinLengthCustom` que valida longitud mínima de 3 caracteres en el buscador. | `src/app/novedades/min-length-custom.directive.ts`<br>`src/app/novedades/novedades.module.ts` |
+| **8** | **Detección de gestos** | Eventos `(doubleTap)` y `(longPress)` configurados sobre el ícono interactivo superior. | `src/app/novedades/novedades.component.html`<br>`src/app/novedades/novedades.component.ts` |
+| **9** | **Animación en ícono** | Animación programática con `.animate()` (`rotate: 360` y `scale`) al detectar doble toque. | `src/app/novedades/novedades.component.ts` |
+| **10** | **Splash screen personalizado (Android)** | Pantalla de bienvenida con fondo sólido `#0F172A` e ícono centrado para Android. | `App_Resources/Android/src/main/res/drawable-nodpi/splash_screen.xml` |
+
+---
+
 ## Requisitos del entorno y ejecución
 
 * **Node.js** (versión LTS) y **NativeScript CLI** (`npm install -g nativescript`)

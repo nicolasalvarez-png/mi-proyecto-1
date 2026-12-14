@@ -1,14 +1,60 @@
 <ActionBar title="Novedades">
-  <NavigationButton icon="res://menu" (tap)="onDrawerButtonTap()"></NavigationButton>
+  <NavigationButton android.systemIcon="ic_menu_back" (tap)="onDrawerButtonTap()"></NavigationButton>
 </ActionBar>
 
-<StackLayout class="page p-20">
-  <Image src="res://icono_novedad" width="80" height="80" stretch="aspectFit" horizontalAlignment="center" class="m-b-10"></Image>
-  <Label [text]="mensajePlataforma" class="titulo-plataforma"></Label>
-
-  <StackLayout *ngFor="let item of listaItems" class="item-lista">
-    <Label [text]="item"></Label>
+<GridLayout rows="auto, auto, *">
+  <StackLayout row="0" class="p-10">
+    <TextField
+      hint="Buscar por título o categoría (mín. 3 caracteres)..."
+      [(ngModel)]="textoBusqueda"
+      name="busqueda"
+      #busquedaCtrl="ngModel"
+      [appMinLengthCustom]="3"
+      (ngModelChange)="filtrar()"
+      class="input input-border">
+    </TextField>
+    <Label
+      *ngIf="busquedaCtrl.errors?.['minLengthCustom']"
+      text="Escribe al menos 3 caracteres para validar el filtro."
+      class="text-danger footnote m-t-5">
+    </Label>
   </StackLayout>
 
-  <Button text="Ir a Detalle" [nsRouterLink]="['/novedades/detalle']" class="btn btn-primary"></Button>
-</StackLayout>
+  <FlexboxLayout row="1" justifyContent="space-between" alignItems="center" class="p-x-15 p-b-10">
+    <Label [text]="mensajePlataforma" class="footnote"></Label>
+    <Label
+      #iconoAnimado
+      text=""
+      class="fas h2 text-primary p-10"
+      (doubleTap)="onDoubleTapIcono()"
+      (longPress)="onLongPressIcono()">
+    </Label>
+  </FlexboxLayout>
+
+  <PullToRefresh row="2" (refresh)="onPullToRefresh($event)">
+    <ListView [items]="itemsFiltrados" class="list-group">
+      <ng-template let-item="item">
+        <FlexboxLayout
+          flexDirection="row"
+          alignItems="center"
+          justifyContent="space-between"
+          class="p-15 border-bottom"
+          (tap)="irADetalle(item.id)">
+
+          <FlexboxLayout flexDirection="column" flexGrow="1" class="m-r-10">
+            <Label [text]="item.titulo" class="h3 font-weight-bold"></Label>
+            <Label [text]="item.descripcion" class="body" textWrap="true"></Label>
+            <Label [text]="'Categoría: ' + item.categoria" class="footnote text-primary m-t-5"></Label>
+          </FlexboxLayout>
+          
+          <Button
+            text="Categoría"
+            flexShrink="0"
+            (tap)="cambiarCategoria(item, $event)"
+            class="-outline -rounded-sm">
+          </Button>
+        </FlexboxLayout>
+      </ng-template>
+    </ListView>
+  </PullToRefresh>
+</GridLayout>
