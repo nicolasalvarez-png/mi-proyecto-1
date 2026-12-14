@@ -1,0 +1,45 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Favoritos" colSpan="2"></Label>
+    <Label class="fas" text="" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<GridLayout rows="auto, *" class="page__content">
+  <Label
+    row="0"
+    text="Elementos guardados desde Novedades:"
+    class="p-15 font-weight-bold">
+  </Label>
+
+  <ListView row="1" [items]="favoritos">
+    <ng-template let-item="item">
+      <FlexboxLayout
+        flexDirection="row"
+        alignItems="center"
+        justifyContent="space-between"
+        class="p-15 border-bottom">
+
+        <FlexboxLayout flexDirection="column" flexGrow="1" class="m-r-10">
+          <Label [text]="item.titulo" class="font-weight-bold text-primary"></Label>
+          <Label [text]="item.descripcion" textWrap="true"></Label>
+          <Label [text]="'Categoría: ' + item.categoria" class="text-muted"></Label>
+        </FlexboxLayout>
+
+        <FlexboxLayout flexDirection="column" flexShrink="0">
+          <Button
+            text="Leer ahora"
+            (tap)="onLeerAhora(item)"
+            class="-primary -rounded-sm m-b-5">
+          </Button>
+          <Button
+            text="Quitar"
+            (tap)="onQuitarFavorito(item)"
+            class="-outline -rounded-sm">
+          </Button>
+        </FlexboxLayout>
+      </FlexboxLayout>
+    </ng-template>
+  </ListView>
+</GridLayout>

@@ -1,0 +1,25 @@
+<ActionBar class="action-bar" title="Editar Usuario">
+  <NavigationButton android.systemIcon="ic_menu_back" (tap)="cancelar()"></NavigationButton>
+</ActionBar>
+
+<StackLayout class="page__content p-20">
+  <Label text="Nuevo nombre de usuario:" class="font-weight-bold m-b-10"></Label>
+
+  <TextField
+    hint="Escribe tu nombre..."
+    [(ngModel)]="nuevoNombre"
+    class="input input-border m-b-20">
+  </TextField>
+
+  <Button
+    text="Guardar cambios"
+    (tap)="guardar()"
+    class="-primary -rounded-sm m-b-10">
+  </Button>
+
+  <Button
+    text="Cancelar"
+    (tap)="cancelar()"
+    class="-outline -rounded-sm">
+  </Button>
+</StackLayout>

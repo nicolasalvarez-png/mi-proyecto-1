@@ -27,7 +27,11 @@ const routes: Routes = [
   {
     path: 'novedades',
     loadChildren: () => import('~/app/novedades/novedades.module').then((m) => m.NovedadesModule)
-  }
+  },
+  {
+    path: 'favoritos',
+    loadChildren: () => import('./favoritos/favoritos.module').then((m) => m.FavoritosModule),
+  },
 ]
 
 @NgModule({

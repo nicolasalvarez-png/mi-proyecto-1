@@ -28,19 +28,45 @@ export class NovedadesComponent implements OnInit {
     if (isAndroid) {
       this.mensajePlataforma = '¡Estás en Android!';
     }
-    this.items = this.datosService.obtenerElementos();
-    this.itemsFiltrados = [...this.items];
+    this.cargarDesdeApi('');
   }
 
   filtrar(): void {
-    const q = this.textoBusqueda.toLowerCase().trim();
-    if (!q) {
-      this.itemsFiltrados = [...this.items];
-      return;
-    }
-    this.itemsFiltrados = this.items.filter(
-      (i) => i.titulo.toLowerCase().includes(q) || i.categoria.toLowerCase().includes(q)
+    this.cargarDesdeApi(this.textoBusqueda);
+  }
+
+  private cargarDesdeApi(termino: string): void {
+    this.datosService.buscarNovedadesApi(termino).subscribe({
+      next: (resultados) => {
+        this.items = resultados;
+        this.itemsFiltrados = [...resultados];
+      },
+      error: () => {
+        const q = termino.toLowerCase().trim();
+        const locales = this.datosService.obtenerElementos();
+        this.itemsFiltrados = q
+          ? locales.filter(
+              (i) =>
+                i.titulo.toLowerCase().includes(q) ||
+                i.categoria.toLowerCase().includes(q)
+            )
+          : [...locales];
+        this.mostrarToast('Sin conexión al servidor Express; mostrando caché local');
+      },
+    });
+  }
+
+onToggleFavorito(item: ElementoNovedad): void {
+    const agregado = this.datosService.toggleFavorito(item);
+    this.mostrarToast(
+      agregado
+        ? `Guardado en favoritos: ${item.titulo}`
+        : `Quitado de favoritos: ${item.titulo}`
     );
+  }
+
+  esFavorito(id: number): boolean {
+    return this.datosService.esFavorito(id);
   }
 
   irADetalle(id: number): void {
@@ -53,7 +79,7 @@ export class NovedadesComponent implements OnInit {
     const pullRefresh = args.object;
     setTimeout(() => {
       const nuevo = this.datosService.agregarElementoAleatorio();
-      this.filtrar();
+      this.itemsFiltrados = [nuevo, ...this.itemsFiltrados];
       pullRefresh.refreshing = false;
       this.mostrarToast(`Agregado: ${nuevo.titulo}`);
     }, 800);

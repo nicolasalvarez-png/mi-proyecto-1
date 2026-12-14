@@ -3,22 +3,37 @@
 </ActionBar>
 
 <GridLayout rows="auto, auto, *">
-  <StackLayout row="0" class="p-10">
+  <GridLayout row="0" columns="*, auto" rows="auto, auto" class="p-10">
     <TextField
-      hint="Buscar por título o categoría (mín. 3 caracteres)..."
+      col="0"
+      row="0"
+      hint="Buscar por título o categoría..."
       [(ngModel)]="textoBusqueda"
       name="busqueda"
       #busquedaCtrl="ngModel"
       [appMinLengthCustom]="3"
-      (ngModelChange)="filtrar()"
-      class="input input-border">
+      returnKeyType="search"
+      (returnPress)="filtrar()"
+      class="input input-border m-r-10">
     </TextField>
+
+    <Button
+      col="1"
+      row="0"
+      text="Buscar"
+      (tap)="filtrar()"
+      class="-primary -rounded-sm">
+    </Button>
+
     <Label
+      col="0"
+      colSpan="2"
+      row="1"
       *ngIf="busquedaCtrl.errors?.['minLengthCustom']"
       text="Escribe al menos 3 caracteres para validar el filtro."
       class="text-danger footnote m-t-5">
     </Label>
-  </StackLayout>
+  </GridLayout>
 
   <FlexboxLayout row="1" justifyContent="space-between" alignItems="center" class="p-x-15 p-b-10">
     <Label [text]="mensajePlataforma" class="footnote"></Label>
@@ -32,29 +47,37 @@
   </FlexboxLayout>
 
   <PullToRefresh row="2" (refresh)="onPullToRefresh($event)">
-    <ListView [items]="itemsFiltrados" class="list-group">
-      <ng-template let-item="item">
-        <FlexboxLayout
-          flexDirection="row"
-          alignItems="center"
-          justifyContent="space-between"
-          class="p-15 border-bottom"
-          (tap)="irADetalle(item.id)">
+    <ScrollView>
+      <StackLayout>
+        <GridLayout
+          *ngFor="let item of itemsFiltrados"
+          columns="*, auto, auto"
+          class="p-15 border-bottom">
 
-          <FlexboxLayout flexDirection="column" flexGrow="1" class="m-r-10">
-            <Label [text]="item.titulo" class="h3 font-weight-bold"></Label>
-            <Label [text]="item.descripcion" class="body" textWrap="true"></Label>
-            <Label [text]="'Categoría: ' + item.categoria" class="footnote text-primary m-t-5"></Label>
-          </FlexboxLayout>
-          
+          <StackLayout
+            col="0"
+            class="m-r-10"
+            (tap)="irADetalle(item.id)">
+            <Label [text]="item.titulo" class="font-weight-bold text-primary"></Label>
+            <Label [text]="item.descripcion" textWrap="true"></Label>
+            <Label [text]="'Categoría: ' + item.categoria" class="text-muted"></Label>
+          </StackLayout>
+
           <Button
+            col="1"
+            [text]="esFavorito(item.id) ? '★' : '☆'"
+            (tap)="onToggleFavorito(item)"
+            class="-outline -rounded-sm m-r-5">
+          </Button>
+
+          <Button
+            col="2"
             text="Categoría"
-            flexShrink="0"
             (tap)="cambiarCategoria(item, $event)"
             class="-outline -rounded-sm">
           </Button>
-        </FlexboxLayout>
-      </ng-template>
-    </ListView>
+        </GridLayout>
+      </StackLayout>
+    </ScrollView>
   </PullToRefresh>
 </GridLayout>

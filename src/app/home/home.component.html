@@ -2,12 +2,24 @@
   <NavigationButton visibility="hidden"></NavigationButton>
   <GridLayout columns="50, *">
     <Label class="action-bar-title" text="Home" colSpan="2"></Label>
-
     <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
   </GridLayout>
 </ActionBar>
 
-<GridLayout class="page__content">
-  <Label class="page__content-icon fas" text="&#xf015;"></Label>
-  <Label class="page__content-placeholder" text="<!-- Page content goes here -->"></Label>
+<GridLayout rows="auto, *" class="page__content">
+  <Label
+    row="0"
+    text="Lista de lectura ('Leer ahora' desde Redux):"
+    class="p-15 font-weight-bold">
+  </Label>
+
+  <ListView row="1" [items]="leerAhora$ | async">
+    <ng-template let-item="item">
+      <FlexboxLayout flexDirection="column" class="p-15 border-bottom">
+        <Label [text]="item.titulo" class="font-weight-bold text-primary"></Label>
+        <Label [text]="item.descripcion" textWrap="true"></Label>
+        <Label [text]="'Categoría: ' + item.categoria" class="text-muted"></Label>
+      </FlexboxLayout>
+    </ng-template>
+  </ListView>
 </GridLayout>

@@ -2,12 +2,18 @@
   <NavigationButton visibility="hidden"></NavigationButton>
   <GridLayout columns="50, *">
     <Label class="action-bar-title" text="Settings" colSpan="2"></Label>
-
-    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+    <Label class="fas" text="" (tap)="onDrawerButtonTap()"></Label>
   </GridLayout>
 </ActionBar>
 
-<GridLayout class="page__content">
-  <Label class="page__content-icon fas" text="&#xf013;"></Label>
-  <Label class="page__content-placeholder" text="<!-- Page content goes here -->"></Label>
-</GridLayout>
+<StackLayout class="page__content p-20">
+  <Label text="Perfil de Usuario (Persistente)" class="h2 font-weight-bold m-b-10"></Label>
+  <Label text="Nombre de usuario actual:" class="footnote text-muted"></Label>
+  <Label [text]="nombreUsuario" class="h3 text-primary m-t-5 m-b-20"></Label>
+
+  <Button
+    text="Editar nombre de usuario"
+    (tap)="irAEditarUsuario()"
+    class="-primary -rounded-sm">
+  </Button>
+</StackLayout>
